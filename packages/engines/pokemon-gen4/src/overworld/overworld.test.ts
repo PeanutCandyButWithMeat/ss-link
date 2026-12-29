@@ -6,6 +6,7 @@ import { FakeGame } from '../test/fake-game';
 import { FollowerLook } from './follower-look';
 import { createOverworld } from './overworld';
 import { SurfMount } from './surf-mount';
+import { sameBytes } from '../testing/bytes';
 
 const NOCLIP = 1 << 18;
 const KEEP = 1 << 10;
@@ -743,7 +744,7 @@ describe('si algo no cuadra, no se escribe nada', () => {
     change(game);
     const before = game.ram.slice();
     expect(play(5, { ana })).toEqual([]);
-    expect(game.ram).toEqual(before);
+    expect(sameBytes(game.ram, before)).toBe(true);
   };
 
   test('fuera del mapa', () => untouched((g) => g.leaveMap()));

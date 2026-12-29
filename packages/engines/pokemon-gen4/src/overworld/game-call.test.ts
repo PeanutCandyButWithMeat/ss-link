@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { dataFor, game as hgss } from '../game';
 import { FakeGame, FREE } from '../test/fake-game';
 import { GameCaller } from '@ss-link/system-nds';
+import { sameBytes } from '../testing/bytes';
 
 const CREATE = 0x0205e294;
 const REMOVE = 0x0205e400;
@@ -138,7 +139,7 @@ describe('GameCaller: pedirle al juego que ejecute una de sus funciones', () => 
     change(game);
     const before = game.ram.slice();
     expect(create()).toBe(false);
-    expect(game.ram).toEqual(before);
+    expect(sameBytes(game.ram, before)).toBe(true);
   });
 
   test('si ahí hay una versión anterior de nuestro código (un estado guardado), la cambia', () => {
@@ -161,7 +162,7 @@ describe('GameCaller: pedirle al juego que ejecute una de sus funciones', () => 
     const before = game.ram.slice();
     const other = new GameCaller(game.memory, 'main', hgss);
     expect(other.start(task(), { func: CREATE, args: [MANAGER, 1, 1, 1, 0, 0, 33] })).toBe(false);
-    expect(game.ram).toEqual(before);
+    expect(sameBytes(game.ram, before)).toBe(true);
   });
 
   test('una tarea enganchada a cualquier punto de nuestro bloque (otra versión del código) no se toca', () => {
@@ -171,7 +172,7 @@ describe('GameCaller: pedirle al juego que ejecute una de sus funciones', () => 
     game.w(task() + 20, (FREE.to - 0x100 + 0x10) | 1);
     const before = game.ram.slice();
     expect(create({ id: 236, flags: 0 })).toBe(false);
-    expect(game.ram).toEqual(before);
+    expect(sameBytes(game.ram, before)).toBe(true);
   });
 
   test('una tarea que no tiene forma de tarea no se toca', () => {
@@ -180,7 +181,7 @@ describe('GameCaller: pedirle al juego que ejecute una de sus funciones', () => 
     const before = game.ram.slice();
     expect(caller.start(0, call)).toBe(false);
     expect(caller.start(0x02300000, call)).toBe(false); // a cero: no apunta a ninguna función
-    expect(game.ram).toEqual(before);
+    expect(sameBytes(game.ram, before)).toBe(true);
   });
 
   test('devuelve lo que ha contestado la función, cuando ya se ha hecho', () => {

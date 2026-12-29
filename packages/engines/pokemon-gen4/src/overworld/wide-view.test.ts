@@ -3,6 +3,7 @@ import { game as hgss, dataFor } from '../game';
 import { FakeGame, PROJECTION } from '../test/fake-game';
 import { watchField } from './field-watch';
 import { createWideView } from './wide-view';
+import { sameBytes } from '../testing/bytes';
 
 const WIDE = 16 / 9;
 const NATIVE = 0x1555;
@@ -54,7 +55,7 @@ test('sin pedirla no se escribe nada', () => {
   const { game, wide } = start();
   const before = game.ram.slice();
   expect(wide.apply(null)).toBeNull();
-  expect(game.ram).toEqual(before);
+  expect(sameBytes(game.ram, before)).toBe(true);
 });
 
 test('fuera del mapa (un combate, un menú) la imagen es la de siempre; al volver, con cámara nueva, se ensancha otra vez', () => {

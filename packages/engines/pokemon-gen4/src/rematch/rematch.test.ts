@@ -7,6 +7,7 @@ import type { MapProgram } from '../game';
 import { FakeGame, FREE } from '../test/fake-game';
 import { type RematchData, rematchData } from './data';
 import { GameRematch } from './rematch';
+import { sameBytes } from '../testing/bytes';
 
 const SAVE = 0x02270000;
 const ENV = 0x022b0000;
@@ -177,7 +178,7 @@ test('apagado no toca nada', () => {
   s.talk(3050);
   const before = s.game.ram.slice();
   expect(s.rematch.update(false)).toBeNull();
-  expect(s.game.ram).toEqual(before);
+  expect(sameBytes(s.game.ram, before)).toBe(true);
 });
 
 test('a quien no estaba vencido al empezar a hablar no se le pregunta, aunque lo esté al acabar', () => {
@@ -280,7 +281,7 @@ test('contestar sin que nadie espere no hace nada, y una respuesta no se cambia'
   s.talk(3050);
   const before = s.game.ram.slice();
   s.rematch.answer(true);
-  expect(s.game.ram).toEqual(before);
+  expect(sameBytes(s.game.ram, before)).toBe(true);
   const t = asked();
   t.rematch.answer(false);
   t.rematch.answer(true);
