@@ -41,8 +41,7 @@ test('de fábrica sigue al sistema; al elegir otro, la ventana cambia al momento
   click(/^Opciones/);
   click('Ajustes');
   const select = screen.getByRole<HTMLSelectElement>('combobox', { name: /Idioma/ });
-  expect(Array.from(select.options).map((o) => o.text)).toEqual(['Como el sistema', 'Español', 'English']);
-  expect(select.value).toBe('');
+  expect(Array.from(select.options).map((o) => o.text)).toEqual(['Como el sistema', 'Español', 'English', 'Português (Brasil)']);  expect(select.value).toBe('');
   await pick('en');
   expect(setLanguage).toHaveBeenLastCalledWith('en');
   expect(screen.getByRole('tab', { name: 'Appearance' })).toBeTruthy();

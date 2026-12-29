@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { CODE, FakeMap, FREE, MARKS } from '../test/fake-map';
 import { loadVersions } from '../versions';
 import { createOverworld } from './overworld';
+import { sameBytes } from '../testing/bytes';
 
 const ROUTE1 = 317;
 const NEXT_TOWN = 318;
@@ -117,7 +118,7 @@ describe('self: cómo se te ve', () => {
     expect(overworld.self()).toBe('away');
     vi.advanceTimersByTime(11_000);
     expect(overworld.self()).toMatchObject({ unavailable: true });
-    expect(game.raw).toEqual(before);
+    expect(sameBytes(game.raw, before)).toBe(true);
   });
 });
 

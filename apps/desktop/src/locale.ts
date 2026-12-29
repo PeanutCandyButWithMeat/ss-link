@@ -15,6 +15,12 @@ export interface LanguageState {
 
 /** El primer idioma del sistema (`es-ES`, `en-GB`…, por orden de preferencia) que tenga la app. */
 export function systemLocale(system: readonly string[]): Locale {
-  const known = system.map((tag) => LOCALES.find((l) => l === tag.toLowerCase().split('-')[0]));
-  return known.find((l) => l !== undefined) ?? DEFAULT_LOCALE;
+  for (const tag of system) {
+    const full = LOCALES.find((l) => l.toLowerCase() === tag.toLowerCase().replace('_', '-'));
+    if (full) return full;
+    const base = LOCALES.find((l) => l.toLowerCase() === tag.toLowerCase().split(/[-_]/)[0]);
+    if (base) return base;
+    if (tag.toLowerCase().startsWith('pt')) return 'pt-BR';
+  }
+  return DEFAULT_LOCALE;
 }

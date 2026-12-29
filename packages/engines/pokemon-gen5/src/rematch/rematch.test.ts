@@ -9,6 +9,7 @@ import { readField } from '../overworld/field';
 import { GameRematch, placeOf } from './rematch';
 import { romOrders } from './rom-orders';
 import { type Orders, ORDERS as KNOWN, ordersIn } from './script';
+import { sameBytes } from '../testing/bytes';
 
 const [WHITE, BLACK] = loadVersions();
 const SAVE = 0x02270000;
@@ -231,7 +232,7 @@ test('apagado no toca nada', () => {
   s.talk(3051);
   const before = s.game.raw.slice();
   expect(s.rematch.update(false)).toBeNull();
-  expect(s.game.raw).toEqual(before);
+  expect(sameBytes(s.game.raw, before)).toBe(true);
 });
 
 test('a quien no estaba vencido al empezar a hablar no se le pregunta, aunque el mapa se vaya durante el combate', () => {
@@ -349,7 +350,7 @@ test('contestar sin que nadie espere no hace nada, y una respuesta no se cambia'
   s.talk(3051);
   const before = s.game.raw.slice();
   s.rematch.answer(true);
-  expect(s.game.raw).toEqual(before);
+  expect(sameBytes(s.game.raw, before)).toBe(true);
   const t = asked();
   t.rematch.answer(false);
   t.rematch.answer(true);
