@@ -1,6 +1,6 @@
 import type { Texts } from './es';
 
 export const ptBR: Texts = {
-  cannotLoad: (rom) => `The emulator couldn't load the ROM: ${rom}`,
-  noVulkan: "This PC can't run 3DS games: they need a graphics card with Vulkan 1.1. If yours has it, update its driver and try again.",
+  cannotLoad: (rom) => `O emulador não pôde carregar a ROM: ${rom}`,
+  noVulkan: "Esse PC não consegue rodar jogos de 3DS: é necessário uma placa de vídeo com Vulkan 1.1. Se a sua possui isso, atualize o driver e tente novamente.",
 };

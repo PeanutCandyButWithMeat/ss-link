@@ -1,18 +1,18 @@
 import type { Texts } from './es';
 
 export const ptBR: Texts = {
-  wildMon: (species) => `Wild ${species}`,
+  wildMon: (species) => `${species} selvagem`,
   level: (n) => `Lv. ${n}`,
-  trainer: 'Trainer',
+  trainer: 'Treinador',
   settings: {
-    title: 'Opponent in battle',
-    help: "Which of the opponent's details the panel shows during a battle.",
-    wild: { title: 'Wild Pokémon', fields: 'Wild Pokémon details' },
-    trainers: { title: 'Trainers', fields: 'Trainer details' },
-    show: 'Show them',
-    all: 'Select all',
-    none: 'Clear all',
-    hideUnseen: "Hide the ones that haven't appeared yet",
-    evYields: 'Show the EVs you get for defeating it (for wild Pokémon too)',
+    title: 'Rival em batalha',
+    help: "Quais detalhes do rival serão mostrados no painel durante a batalha.",
+    wild: { title: 'Pokémon selvagem', fields: 'Detalhes dos Pokémon selvagens' },
+    trainers: { title: 'Treinadores', fields: 'Detalhes dos treinadores' },
+    show: 'Mostrá-los',
+    all: 'Selecionar todos',
+    none: 'Limpar tudo',
+    hideUnseen: "Ocultar os que ainda não foram vistos",
+    evYields: 'Mostrar os EVs que ganha ao derrotá-lo (também para Pokémon selvagem)',
   },
 };
