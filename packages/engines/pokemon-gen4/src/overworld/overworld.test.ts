@@ -6,7 +6,7 @@ import { FakeGame } from '../test/fake-game';
 import { FollowerLook } from './follower-look';
 import { createOverworld } from './overworld';
 import { SurfMount } from './surf-mount';
-import { sameBytes } from '../testing/bytes';
+import { sameBytes } from '../test/bytes';
 
 const NOCLIP = 1 << 18;
 const KEEP = 1 << 10;

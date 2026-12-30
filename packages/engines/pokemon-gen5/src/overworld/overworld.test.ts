@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { CODE, FakeMap, FREE, MARKS } from '../test/fake-map';
 import { loadVersions } from '../versions';
 import { createOverworld } from './overworld';
-import { sameBytes } from '../testing/bytes';
+import { sameBytes } from '../test/bytes';
 
 const ROUTE1 = 317;
 const NEXT_TOWN = 318;

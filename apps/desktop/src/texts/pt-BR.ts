@@ -160,7 +160,7 @@ export const ptBR: Texts = {
     speedKeys: 'Teclas , e .',
     time: 'Horário no jogo',
     timeHint: 'Muda o horário, não a data',
-    clockSetInGame: 'Relógio ajustado no jogo',
+    clockSetInGame: 'Alguns jogos contam a partir da hora que você ajustou no relógio deles: caso não corresponda à hora real, os horários não vão coincidir.',
     yourClock: 'Seu relógio',
     times: { morning: 'Manhã', day: 'Dia', evening: 'Entardecer', night: 'Noite' },
     volume: 'Volume',
@@ -199,8 +199,8 @@ export const ptBR: Texts = {
     noGame: 'Carregue um jogo para ver as configurações.',
   },
   look: {
-    language: 'Linguagem',
-    appLanguage: 'Linguagem do app',
+    language: 'Idioma',
+    appLanguage: 'Idioma do app',
     systemLanguage: 'Padrão do Sistema',
     languageNextTime: 'A linguagem do jogo em aberto será trocada na próxima vez que você abrir um jogo.',
     theme: 'Tema',
@@ -307,8 +307,7 @@ export const ptBR: Texts = {
     copyFailed: 'Não foi possível copiar isso',
     report: 'Relatar um bug no Discord',
     usage:
-    'Cada vez que você abre um jogo, o ss-link envia um aviso anônimo para sabermos quantas pessoas jogam: qual jogo é, a versão do app e se é o primeiro do dia. ' +
-    'Ele não inclui seu nome, seu endereço IP não é armazenado, e nada da sua ROM ou dos seus dados salvos é enviado.',
+    'Cada vez que você abre um jogo, o ss-link envia informações anônimas para sabermos quantas pessoas jogam: qual jogo é, a versão do aplicativo e se é a primeira vez que ele é aberto naquele dia. Caso ocorra algum problema, são enviados o erro e a parte do aplicativo em que aconteceu, ou o que não está funcionando, juntamente com o jogo e sua versão. Essas informações não incluem seu nome, seu endereço IP não é armazenado, e seus arquivos, sua ROM e seus dados salvos nunca são enviados.',
     version: 'Versão do app',
     unknown: 'Desconhecido',
     game: 'Jogo',

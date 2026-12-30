@@ -7,7 +7,7 @@ import type { MapProgram } from '../game';
 import { FakeGame, FREE } from '../test/fake-game';
 import { type RematchData, rematchData } from './data';
 import { GameRematch } from './rematch';
-import { sameBytes } from '../testing/bytes';
+import { sameBytes } from '../test/bytes';
 
 const SAVE = 0x02270000;
 const ENV = 0x022b0000;

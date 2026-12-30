@@ -44,3 +44,22 @@ test('si no se puede guardar, vale para esta sesión', () => {
   expect(error).toHaveBeenCalled();
   error.mockRestore();
 });
+
+test('pt-BR se reconoce con cualquier variante del sistema', () => {
+  expect(setup(null, ['pt-BR']).language.locale).toBe('pt-BR');
+  expect(setup(null, ['pt_BR']).language.locale).toBe('pt-BR');
+  expect(setup(null, ['pt']).language.locale).toBe('pt-BR');
+  expect(setup(null, ['pt-PT']).language.locale).toBe('pt-BR');
+});
+
+test('el portugués del sistema sale tras un idioma que la app no tenga', () => {
+  expect(setup(null, ['fr-FR', 'pt-BR']).language.locale).toBe('pt-BR');
+  expect(setup(null, ['es-ES', 'pt-BR']).language.locale).toBe('es');
+});
+
+test('se puede elegir pt-BR, y se guarda', () => {
+  const { language, save } = setup(null, ['es-ES']);
+  expect(language.choose('pt-BR')).toEqual({ choice: 'pt-BR', locale: 'pt-BR' });
+  expect(save).toHaveBeenLastCalledWith('pt-BR');
+  expect(setup('pt-BR', ['en']).language.state).toEqual({ choice: 'pt-BR', locale: 'pt-BR' });
+});

@@ -3,7 +3,7 @@ import { game as hgss, dataFor } from '../game';
 import { FakeGame, PROJECTION } from '../test/fake-game';
 import { watchField } from './field-watch';
 import { createWideView } from './wide-view';
-import { sameBytes } from '../testing/bytes';
+import { sameBytes } from '../test/bytes';
 
 const WIDE = 16 / 9;
 const NATIVE = 0x1555;

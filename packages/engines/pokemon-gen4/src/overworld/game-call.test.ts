@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { dataFor, game as hgss } from '../game';
 import { FakeGame, FREE } from '../test/fake-game';
 import { GameCaller } from '@ss-link/system-nds';
-import { sameBytes } from '../testing/bytes';
+import { sameBytes } from '../test/bytes';
 
 const CREATE = 0x0205e294;
 const REMOVE = 0x0205e400;

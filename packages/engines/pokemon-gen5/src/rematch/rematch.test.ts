@@ -9,7 +9,7 @@ import { readField } from '../overworld/field';
 import { GameRematch, placeOf } from './rematch';
 import { romOrders } from './rom-orders';
 import { type Orders, ORDERS as KNOWN, ordersIn } from './script';
-import { sameBytes } from '../testing/bytes';
+import { sameBytes } from '../test/bytes';
 
 const [WHITE, BLACK] = loadVersions();
 const SAVE = 0x02270000;
